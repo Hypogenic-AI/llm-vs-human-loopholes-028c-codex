@@ -1,0 +1,5 @@
+model_alias,prompt_tokens,completion_tokens,prompt_price_per_token_usd,completion_price_per_token_usd,estimated_cost_usd
+claude_sonnet_4_5,16734,16020,3e-06,1.5e-05,0.29050200000000004
+gemini_2_5_flash,15345,15024,3e-07,2.5e-06,0.042163500000000007
+gpt_4_1_mini,14841,11553,4e-07,1.6e-06,0.024421199999999997
+llama_3_3_70b,15436,11378,1e-07,3.2e-07,0.0051845599999999995

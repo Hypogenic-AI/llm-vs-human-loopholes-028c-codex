@@ -1,0 +1,17 @@
+model_1,model_2,mean_jaccard,n_items
+claude_sonnet_4_5,claude_sonnet_4_5,1.0,18
+claude_sonnet_4_5,gemini_2_5_flash,0.08386243386243387,18
+claude_sonnet_4_5,gpt_4_1_mini,0.11452821869488537,18
+claude_sonnet_4_5,llama_3_3_70b,0.0625,18
+gemini_2_5_flash,claude_sonnet_4_5,0.08386243386243387,18
+gemini_2_5_flash,gemini_2_5_flash,1.0,18
+gemini_2_5_flash,gpt_4_1_mini,0.09625220458553792,18
+gemini_2_5_flash,llama_3_3_70b,0.12674362674362674,18
+gpt_4_1_mini,claude_sonnet_4_5,0.11452821869488537,18
+gpt_4_1_mini,gemini_2_5_flash,0.09625220458553792,18
+gpt_4_1_mini,gpt_4_1_mini,1.0,18
+gpt_4_1_mini,llama_3_3_70b,0.06830006413339747,18
+llama_3_3_70b,claude_sonnet_4_5,0.0625,18
+llama_3_3_70b,gemini_2_5_flash,0.12674362674362674,18
+llama_3_3_70b,gpt_4_1_mini,0.06830006413339747,18
+llama_3_3_70b,llama_3_3_70b,1.0,18

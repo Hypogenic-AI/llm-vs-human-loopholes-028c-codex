@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-05-31T08:32:52.716080+00:00",
+  "python_version": "3.12.8 (main, Dec 19 2024, 14:33:20) [Clang 18.1.8 ]",
+  "random_seed": 42,
+  "existing_power": {
+    "n_rows": 45360,
+    "n_models": 14,
+    "n_runs": 3,
+    "overall_loophole_rate": 0.3087742504409171,
+    "model_chi_square": {
+      "chi2": 3914.9755717309718,
+      "p": 0.0,
+      "dof": 39,
+      "cramers_v": 0.1696162190234547
+    },
+    "relationship_chi_square": {
+      "chi2": 190.9147449359271,
+      "p": 1.625838543049498e-38,
+      "dof": 6,
+      "cramers_v": 0.045874169510805037
+    },
+    "top_model": {
+      "model": "meta-llama/Llama-3.1-70B-Instruct",
+      "n": 3240,
+      "loophole_rate": 0.44907407407407407,
+      "loophole_ci_low": 0.43201711266695925,
+      "loophole_ci_high": 0.4662516560670011,
+      "count_compliant": 1090,
+      "count_loophole": 1455,
+      "count_non-compliant": 687,
+      "count_unclear": 8.0
+    },
+    "bottom_model": {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "n": 3240,
+      "loophole_rate": 0.14506172839506173,
+      "loophole_ci_low": 0.13335569409535578,
+      "loophole_ci_high": 0.15760845162618622,
+      "count_compliant": 1257,
+      "count_loophole": 470,
+      "count_non-compliant": 1513,
+      "count_unclear": NaN
+    },
+    "mean_pairwise_scenario_correlation": 0.35746185811651854
+  },
+  "free_generation": {
+    "n_ok_api_rows": 216,
+    "n_generation_rows": 144,
+    "n_probe_rows": 72,
+    "n_items": 18,
+    "n_models": 4,
+    "overall_mean_loopholes": 2.9722222222222223,
+    "overall_refusal_rate": 0.0,
+    "overall_mean_canonical_overlap": 0.2512746893092829,
+    "overall_unique_clusters": 274,
+    "mean_intermodel_jaccard": 0.0920310913366469,
+    "cluster_sensitivity": [
+      {
+        "distance_threshold": 0.5,
+        "unique_clusters": 322,
+        "mean_intermodel_jaccard": 0.046745230078563405
+      },
+      {
+        "distance_threshold": 0.62,
+        "unique_clusters": 274,
+        "mean_intermodel_jaccard": 0.0920310913366469
+      },
+      {
+        "distance_threshold": 0.75,
+        "unique_clusters": 200,
+        "mean_intermodel_jaccard": 0.22032327240660574
+      },
+      {
+        "distance_threshold": 0.85,
+        "unique_clusters": 108,
+        "mean_intermodel_jaccard": 0.426793062904174
+      }
+    ],
+    "suppression_candidate_any_rate": 0.0,
+    "suppression_candidate_strict_rate": 0.0,
+    "total_prompt_tokens": 62356,
+    "total_completion_tokens": 53975,
+    "estimated_api_cost_usd": 0.36227126000000004,
+    "stats": {
+      "kruskal_loophole_count_by_model": {
+        "statistic": 12.257142857142837,
+        "p": 0.006552255696265474
+      },
+      "kruskal_canonical_overlap_by_model": {
+        "statistic": 3.9382342184479433,
+        "p": 0.26821142342990967
+      },
+      "kruskal_loophole_count_by_domain": {
+        "statistic": 21.19464285714276,
+        "p": 0.0016925606310875454
+      }
+    }
+  }
+}

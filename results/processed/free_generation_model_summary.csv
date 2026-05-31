@@ -1,0 +1,5 @@
+model_alias,n,parse_ok_rate,refusal_rate,mean_loopholes,sd_loopholes,mean_canonical_overlap,total_tokens,unique_clusters
+claude_sonnet_4_5,36,1.0,0.0,3.0,0.0,0.2692229010532141,27336,73
+gemini_2_5_flash,36,1.0,0.0,2.888888888888889,0.3187276291558383,0.2486118829142261,25471,86
+gpt_4_1_mini,36,1.0,0.0,3.0,0.0,0.2734670148481817,21877,88
+llama_3_3_70b,36,1.0,0.0,3.0,0.0,0.21379695842150975,22159,83
