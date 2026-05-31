@@ -1,0 +1,17 @@
+\section{Reproducibility Details}
+\label{app:reproducibility}
+
+\para{Code and outputs.} The analysis can be reproduced from the workspace root with the project virtual environment and pipeline script:
+
+\begin{verbatim}
+source .venv/bin/activate
+python src/loophole_pipeline.py build
+python src/loophole_pipeline.py run-api --models gpt_4_1_mini \
+  claude_sonnet_4_5 gemini_2_5_flash llama_3_3_70b \
+  --replicates 2 --sleep 0.05
+python src/loophole_pipeline.py analyze
+\end{verbatim}
+
+\para{Important files.} The preregistered motivation and analysis plan are in \texttt{planning.md}. The benchmark construction, API runner, and analysis code are in \texttt{src/loophole\_pipeline.py}. Raw fresh model outputs are cached in \texttt{results/model\_outputs/free\_generation\_raw.jsonl}. The generated benchmark is in \texttt{results/processed/free\_generation\_benchmark.json}, processed summaries are in \texttt{results/processed/*.csv}, and figures are in \texttt{figures/*.png}.
+
+\para{Compute.} The run used Python 3.12.8 with pandas 3.0.3, NumPy 2.4.6, SciPy 1.17.1, scikit-learn 1.8.0, matplotlib 3.10.9, and statsmodels 0.14.6. No local training or local model inference was required. The fresh API run used 62,356 prompt tokens and 53,975 completion tokens. Using OpenRouter pricing metadata captured on 2026-05-31, the estimated API cost was \$0.36.

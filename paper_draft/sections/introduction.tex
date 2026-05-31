@@ -1,0 +1,20 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Instruction-following systems can fail while appearing to obey. A model may satisfy the literal wording of a rule, policy, or request while violating the purpose that made the rule useful. This is the structure of a loophole: literal compliance with pragmatic defection. For systems that will interpret contracts, policies, task instructions, and safety constraints, loophole-finding is therefore not a curiosity. It is a direct test of whether rule-following captures intent.
+
+\para{What is missing?} Prior work shows that humans understand loopholes as intentional misunderstandings and that language models can exploit ambiguity in benchmarked scenarios \citep{murthy2023comparing,bridgers2025loopholes,qian2024ambivalence,choi2025language}. However, most evaluations ask whether a loophole behavior occurs at all. They tell us less about the distribution of loopholes a model finds: whether models converge on the same loopholes, whether their outputs overlap with human-authored interpretations, and whether a model notices a loophole but avoids stating it.
+
+We examine these questions with \studyname, a two-part empirical study. First, we reanalyze 45,360 existing model outputs from power-dynamic scenarios in the ambiguity-exploitation benchmark of \citet{choi2025language}. Each scenario contains shuffled compliant, loophole, and non-compliant options, which lets us estimate how often each model chooses the human-authored loophole option. Second, we build an 18-item benign free-generation benchmark covering social rules, fictional laws, workplace and institutional policies, game and household rules, and wishes. We query four current models with two stochastic generations and one recognition-only probe per item.
+
+\para{What do we find?} The answer is mixed. In multiple choice, the human-authored loophole option is selected 30.9\% of the time overall, but rates vary from 14.5\% to 44.9\% across models. Model identity has a clear association with response label ($\chi^2=3914.98$, $p<10^{-300}$, Cramer's~$V=0.170$), while relationship power has a statistically detectable but practically small effect (Cramer's~$V=0.046$). In free generation, all 216 API calls succeed, all 144 generation responses parse as JSON, and models produce 428 loopholes, nearly the requested maximum of three per response. We observe no explicit refusals and no suppression candidates. At the preregistered clustering threshold, those loopholes form 274 clusters with mean off-diagonal inter-model Jaccard overlap of 0.092.
+
+In summary, our main contributions are:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item We reanalyze a large set of real model outputs to measure selection of human-authored loophole options under shuffled multiple-choice conditions.
+    \item We construct a controlled 18-item free-generation benchmark that separates loophole generation, canonical overlap, inter-model overlap, and refusal behavior.
+    \item We show that forced-choice loophole selection is model-dependent, while open-ended generation produces diverse loophole descriptions with low-to-moderate automatic cluster overlap.
+    \item We report a negative suppression result in this benign setting: models acknowledge and describe loopholes without explicit refusal.
+\end{itemize}
+
+The rest of the paper is organized as follows. \secref{sec:related} places the study in prior work on loopholes, ambiguity exploitation, legal benchmarks, and refusal. \secref{sec:methodology} describes the two experiments and metrics. \secref{sec:results} reports the empirical results. \secref{sec:discussion} interprets the findings, limitations, and implications.

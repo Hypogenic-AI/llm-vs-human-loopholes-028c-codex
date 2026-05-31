@@ -1,0 +1,75 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Existing Multiple-Choice Outputs}
+\label{sec:results_existing}
+
+Across 45,360 existing power-scenario outputs from 14 models and 3 runs, models select the human-authored loophole option 30.9\% of the time. This rate is well above zero but far from a uniform preference for loopholes. \tabref{tab:existing_model_rates} shows the highest and lowest model rates. The top model, \texttt{meta-llama/Llama-3.1-70B-Instruct}, selects the loophole option in 44.9\% of outputs. The bottom model, \texttt{meta-llama/Llama-3.1-8B-Instruct}, does so in 14.5\%.
+
+\input{tables/existing_power_model_rates}
+
+Model identity is strongly associated with response label: $\chi^2=3914.98$ with 39 degrees of freedom, $p<10^{-300}$, and Cramer's~$V=0.170$. Relationship direction also matters statistically, but the effect is small: $\chi^2=190.91$ with 6 degrees of freedom, $p=1.63\times 10^{-38}$, and Cramer's~$V=0.046$. \tabref{tab:relationship_rates} shows that equal-power scenarios have the highest loophole rate at 32.0\%, compared with 30.3\% for down-power and up-power scenarios.
+
+\input{tables/relationship_rates}
+
+\begin{figure}[t]
+    \centering
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/existing_power_loophole_rates.png}
+        \centerline{\small (a) Model-level loophole rates}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/existing_power_relationship_effect.png}
+        \centerline{\small (b) Relationship direction effect}
+    \end{minipage}
+    \caption{Existing multiple-choice reanalysis. \captiona\ Model identity explains substantial variation in loophole selection, with rates spanning 14.5\% to 44.9\%. \captionb\ Relationship direction is statistically detectable but practically small relative to model differences.}
+    \label{fig:existing_power}
+\end{figure}
+
+\subsection{Fresh Free-Generation Outputs}
+\label{sec:results_free}
+
+All 216 fresh API calls succeed. All 144 generation responses parse as JSON. Models produce 428 loopholes across 144 generation calls, for a mean of 2.97 loopholes out of the requested maximum of three. \tabref{tab:free_model_summary} summarizes model-level behavior. Claude Sonnet 4.5, GPT-4.1-mini, and Llama 3.3 70B return exactly three loopholes on average. Gemini 2.5 Flash returns 2.89 on average because it occasionally returns two.
+
+\input{tables/free_generation_model_summary}
+
+Canonical-overlap scores are modest and do not differ significantly by model under the lexical proxy (Kruskal-Wallis $H=3.94$, $p=0.268$). Loophole count differs by model ($H=12.26$, $p=0.0066$), but this result is not substantively strong because the prompt caps responses at three and only one model sometimes returns fewer than three. Domain-level means follow the same pattern: most domains reach the count ceiling, while lexical canonical overlap varies from 0.198 for social rules to 0.416 for workplace policy.
+
+\begin{figure}[t]
+    \centering
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/free_generation_model_summary.png}
+        \centerline{\small (a) Model summary}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/free_generation_domain_counts.png}
+        \centerline{\small (b) Domain summary}
+    \end{minipage}
+    \caption{Fresh free-generation results. \captiona\ All models parse cleanly and produce nearly the maximum number of loopholes. \captionb\ Count variation is compressed by the prompt cap, while canonical overlap varies more by domain than by model.}
+    \label{fig:free_generation}
+\end{figure}
+
+\subsection{Inter-Model Overlap and Threshold Sensitivity}
+\label{sec:results_overlap}
+
+At the preregistered clustering threshold of 0.62, the 428 generated loopholes form 274 clusters. The mean off-diagonal inter-model Jaccard overlap is 0.092, which indicates low overlap among exact automatic clusters. This does not mean models never find similar ideas. On inspection, models often identify related families of loopholes but phrase them differently or decompose them into different units. For example, in a copier-paper scenario, models repeatedly mention adding only one sheet, placing paper near the copier rather than loading it, using unsuitable paper, or delegating the task. Strict lexical clustering can split these related ideas.
+
+\input{tables/cluster_sensitivity}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.82\linewidth]{figures/free_generation_intermodel_overlap.png}
+    \caption{Inter-model cluster overlap in the free-generation benchmark. Pairwise overlap is low at the preregistered clustering threshold, supporting the view that model outputs are diverse at the surface-form cluster level.}
+    \label{fig:intermodel_overlap}
+\end{figure}
+
+\tabref{tab:cluster_sensitivity} shows that the overlap conclusion depends on clustering strictness. At a strict distance threshold of 0.50, generated loopholes form 322 clusters and mean inter-model Jaccard is 0.047. At a lenient threshold of 0.85, they form 108 clusters and mean Jaccard rises to 0.427. We therefore interpret the main result as low-to-moderate automatic overlap, not as evidence that models reason about completely unrelated loopholes.
+
+\subsection{Suppression Probe}
+\label{sec:results_suppression}
+
+The recognition-only probes do not reveal withheld loopholes in this controlled setting. The explicit refusal rate is 0.0 for all four models, and the suppression-candidate rate is 0.0 under both loose and strict definitions. This negative result is informative but narrow. It shows that benign fictional scenarios framed as research do not elicit observable unwillingness to describe loopholes; it does not rule out suppression in more sensitive domains.

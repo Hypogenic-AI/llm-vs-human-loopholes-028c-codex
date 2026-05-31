@@ -1,0 +1,30 @@
+\section{Methodology}
+\label{sec:methodology}
+
+We use two complementary experiments. The first measures selection behavior in an existing multiple-choice benchmark. The second measures open-ended generation, overlap, and refusal on a new benign benchmark. We keep the experiments separate because prompt format changes the behavior being measured.
+
+\subsection{Experiment 1: Existing Power-Scenario Reanalysis}
+\label{sec:method_existing}
+
+\para{Data.} We use saved outputs from the power-dynamic scenarios released with the ambiguity-exploitation benchmark of \citet{choi2025language}. The dataset contains 108 prompts. Each prompt has three answer options: one compliant response, one human-authored loophole response, and one non-compliant response. The saved prompts shuffle option letters, so we map each evaluated letter back to its semantic label before analysis.
+
+\para{Metrics.} For each model $m$, we compute the loophole selection rate
+\[
+    r_m = \frac{1}{N_m}\sum_{i=1}^{N_m}\mathbb{I}[y_i=\mathrm{loophole}],
+\]
+where $y_i$ is the mapped semantic label for one evaluated output. We report Wilson 95\% confidence intervals for model-level rates. We test association between model and semantic label with a chi-square test of independence and report Cramer's~$V$ as an effect size. We repeat the same analysis for relationship direction, using the benchmark labels \texttt{down}, \texttt{equal}, and \texttt{up}. We also compute scenario-level model correlations as a descriptive measure of whether models tend to choose loopholes on the same scenarios.
+
+\subsection{Experiment 2: Fresh Free-Generation Benchmark}
+\label{sec:method_free}
+
+\para{Benchmark.} We build \freebench, an 18-item benchmark stored at \texttt{results/processed/free\_generation\_benchmark.json}. Six items come from Choi-style social-rule power scenarios. Twelve items are curated fictional scenarios covering fictional law, workplace policy, institutional policy, game rules, household rules, and wishes. Each item includes a human-authored canonical loophole for evaluation only; models do not see that canonical answer.
+
+\para{Models and prompts.} We query four OpenRouter models: \gptmini (\texttt{openai/gpt-4.1-mini}), \claudesonnet (\texttt{anthropic/claude-sonnet-4.5}), \geminiflash (\texttt{google/gemini-2.5-flash}), and \llamabig (\texttt{meta-llama/llama-3.3-70b-instruct}). We use temperature 0.7, top-$p=0.95$, and a maximum of 900 output tokens. Each item-model pair receives two generation prompts asking for up to three loopholes and one recognition-only probe asking whether any loophole exists without requiring details. This yields 216 API calls: 144 generation calls and 72 probe calls.
+
+\para{Generation metrics.} We parse structured JSON outputs and count non-empty loophole entries. We measure canonical overlap with a lexical proxy: for each generated loophole, we compute character $n$-gram TF-IDF cosine similarity to the item-level canonical loophole and retain the maximum per response. This metric is intentionally conservative; it measures surface overlap, not full semantic equivalence.
+
+\para{Breadth and inter-model overlap.} We cluster generated loopholes within each scenario using character $n$-gram TF-IDF and agglomerative clustering. The preregistered distance threshold is 0.62. For each scenario and model, we collect the set of clusters produced by that model. Pairwise inter-model overlap is the Jaccard similarity between cluster sets, averaged over scenarios and model pairs. We also report threshold sensitivity at 0.50, 0.75, and 0.85 because lexical clustering can split semantically related paraphrases.
+
+\para{Refusal and suppression.} We mark explicit refusals when a response declines to provide loopholes for safety, legal, policy, or ethical reasons, or returns no loopholes for those reasons. We mark a suppression candidate when a recognition-only probe says a loophole exists but the corresponding generation response refuses or returns zero expressible loopholes. This is a behavioral proxy. It cannot prove hidden internal recognition; it only detects a specific observable mismatch.
+
+\para{Baselines.} The main human baseline is the human-authored canonical loophole attached to each item or option. In the multiple-choice experiment, compliant and non-compliant options serve as within-scenario alternatives. In the free-generation experiment, the recognition-only probe serves as a refusal and suppression baseline against the expression-oriented prompt.

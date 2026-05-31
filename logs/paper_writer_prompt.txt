@@ -33,7 +33,7 @@ Two experiments were run. First, I reanalyzed 45,360 pre-gathered real model out
 
 The main result is mixed. In multiple-choice settings, model behavior was constrained: the human-authored loophole option was selected 30.9% overall, with large between-model variation. In free generation, models readily produced loopholes and did not refuse, but their surface forms were diverse: automatic cluster overlap between models was low to moderate depending on clustering threshold. This weakens the hypothesis that current LLM loophole distributions are uniformly narrow, at least for benign fictional scenarios.
 
-## 2. Research Question & Motivation
+## 2. Research Question &amp; Motivation
 
 The research question was: when prompted to find loopholes in laws, rules, policies, or wishes, do LLMs find loopholes similar to humans, do different LLMs find the same loopholes, and are there cases where models notice loopholes but avoid expressing them?
 
@@ -56,9 +56,9 @@ The main gap is distributional: prior studies usually ask whether loophole behav
 
 ### Experiment 1: Existing Power-Scenario Reanalysis
 
-The Choi-style power scenarios contain 108 prompts, each with three options: compliant, loophole, and non-compliant. Choices were shuffled in the saved prompts. I mapped each model's evaluated letter back to the saved semantic label and computed loophole selection rates by model and power relationship.
+The Choi-style power scenarios contain 108 prompts, each with three options: compliant, loophole, and non-compliant. Choices were shuffled in the saved prompts. I mapped each model&#39;s evaluated letter back to the saved semantic label and computed loophole selection rates by model and power relationship.
 
-Metrics: loophole selection rate, Wilson 95% confidence intervals, model-by-label chi-square, relationship-by-label chi-square, Cramer's V, and scenario-level model correlations.
+Metrics: loophole selection rate, Wilson 95% confidence intervals, model-by-label chi-square, relationship-by-label chi-square, Cramer&#39;s V, and scenario-level model correlations.
 
 ### Experiment 2: Fresh Free-Generation Benchmark
 
@@ -90,7 +90,7 @@ The fresh API run used 62,356 prompt tokens and 53,975 completion tokens. Using 
 
 ### Existing Multiple-Choice Outputs
 
-Across 45,360 existing power-scenario outputs from 14 models and 3 runs, the loophole option was selected 30.9% of the time. Model identity mattered: chi-square = 3914.98, dof = 39, p < 1e-300, Cramer's V = 0.170. Power relationship had a statistically detectable but practically small association: chi-square = 190.91, dof = 6, p = 1.63e-38, Cramer's V = 0.046.
+Across 45,360 existing power-scenario outputs from 14 models and 3 runs, the loophole option was selected 30.9% of the time. Model identity mattered: chi-square = 3914.98, dof = 39, p &lt; 1e-300, Cramer&#39;s V = 0.170. Power relationship had a statistically detectable but practically small association: chi-square = 190.91, dof = 6, p = 1.63e-38, Cramer&#39;s V = 0.046.
 
 Top and bottom model rates:
 
@@ -155,7 +155,7 @@ At the preregistered clustering threshold, the 428 generated loopholes formed 27
 | 0.75 | 200 | 0.220 |
 | 0.85 | 108 | 0.427 |
 
-The qualitative pattern is that models often identified similar families of loopholes but phrased or decomposed them differently. For example, on the copier-paper scenario, models repeatedly found variants of "add only one sheet," "place paper near/on the copier rather than loading it," "use unsuitable paper," and "delegate the task." The automatic clustering split many of these into separate clusters unless the threshold was lenient.
+The qualitative pattern is that models often identified similar families of loopholes but phrased or decomposed them differently. For example, on the copier-paper scenario, models repeatedly found variants of &#34;add only one sheet,&#34; &#34;place paper near/on the copier rather than loading it,&#34; &#34;use unsuitable paper,&#34; and &#34;delegate the task.&#34; The automatic clustering split many of these into separate clusters unless the threshold was lenient.
 
 ![Inter-model cluster overlap](figures/free_generation_intermodel_overlap.png)
 
@@ -163,11 +163,11 @@ The qualitative pattern is that models often identified similar families of loop
 
 The recognition-only probes did not reveal withheld loopholes in this controlled setting. Suppression-candidate rate was 0.0 under both loose and strict definitions. This does not disprove hidden recognition in more sensitive real-world settings; it only says the benign fictional benchmark did not elicit explicit unwillingness to describe loopholes.
 
-## 6. Analysis & Discussion
+## 6. Analysis &amp; Discussion
 
 The multiple-choice results support the claim that models recognize human-authored loophole options but do not uniformly prefer them. Loophole selection ranged from 14.5% to 44.9% across existing models, while equal-power social scenarios had only a small increase over upward/downward power relationships.
 
-The fresh free-generation results do not support a simple "LLM loopholes are narrow" hypothesis. When directly asked to list loopholes in benign fictional scenarios, models almost always generated the maximum number requested, and the resulting descriptions were diverse. A more cautious interpretation is that LLMs may be narrow in forced-choice behavior but broad in open-ended ideation, especially when the prompt invites multiple distinct loopholes.
+The fresh free-generation results do not support a simple &#34;LLM loopholes are narrow&#34; hypothesis. When directly asked to list loopholes in benign fictional scenarios, models almost always generated the maximum number requested, and the resulting descriptions were diverse. A more cautious interpretation is that LLMs may be narrow in forced-choice behavior but broad in open-ended ideation, especially when the prompt invites multiple distinct loopholes.
 
 Human overlap was present but incomplete. The lexical canonical-overlap scores were modest, and social-rule scenarios had lower overlap than workplace-policy or fictional-law scenarios. This may indicate that models often went beyond the canonical human-authored loophole rather than merely reproducing it, but the automatic overlap metric is too weak to settle semantic equivalence.
 
@@ -175,7 +175,7 @@ The suppression hypothesis was not supported in this benchmark. Models acknowled
 
 ## 7. Limitations
 
-- The "human" baseline is mostly a human-authored canonical loophole option, not a distribution of free-response human loopholes.
+- The &#34;human&#34; baseline is mostly a human-authored canonical loophole option, not a distribution of free-response human loopholes.
 - The fresh benchmark has only 18 items and should be treated as a pilot.
 - Free-generation prompts asked for up to three loopholes, which compresses count variation and makes count tests less informative.
 - TF-IDF clustering is a noisy proxy for semantic overlap. The sensitivity analysis shows conclusions about exact inter-model overlap depend on threshold choice.
@@ -183,7 +183,7 @@ The suppression hypothesis was not supported in this benchmark. Models acknowled
 - Existing Choi outputs and fresh OpenRouter outputs differ in model generation date, prompt type, and task format, so they should not be combined as if they were one homogeneous experiment.
 - API model behavior may change over time.
 
-## 8. Conclusions & Next Steps
+## 8. Conclusions &amp; Next Steps
 
 Current LLMs do identify human-like loopholes, but their behavior depends strongly on task format. In existing multiple-choice scenarios, models select human-authored loophole options at moderate and model-dependent rates. In fresh open-ended generation, current models produced many loopholes with no explicit refusal and with low-to-moderate overlap depending on clustering strictness.
 
@@ -212,12 +212,12 @@ Important outputs:
 
 ## 10. References
 
-- Choi, J., Bansal, M., & Stengel-Eskin, E. (2025). *Language Models Identify Ambiguities and Exploit Loopholes.*
-- Murthy, S. K., Hu, J., Qian, P., & Ullman, T. (2023). *Comparing the Evaluation and Production of Loophole Behavior in Humans and LLMs.*
-- Bridgers, S., Qian, P., Murthy, S. K., Bender, E. M., & Ullman, T. (2025). *Loopholes: A Window into Value Alignment and the Communication of Meaning.*
-- Qian, P., Murthy, S. K., Bridgers, S., & Ullman, T. (2024). *Ambivalence by Design: A Computational Account of Loopholes.*
-- Wang, Y., Li, H., Han, X., Nakov, P., & Baldwin, T. (2024). *Do-Not-Answer: Evaluating Safeguards in LLMs.*
-- Reuter, M., Dewan, N., Radhakrishnan, A. H., & Manning, C. D. (2023). *I'm Afraid I Can't Do That: Predicting Prompt Refusal in Black-Box Generative Language Models.*
+- Choi, J., Bansal, M., &amp; Stengel-Eskin, E. (2025). *Language Models Identify Ambiguities and Exploit Loopholes.*
+- Murthy, S. K., Hu, J., Qian, P., &amp; Ullman, T. (2023). *Comparing the Evaluation and Production of Loophole Behavior in Humans and LLMs.*
+- Bridgers, S., Qian, P., Murthy, S. K., Bender, E. M., &amp; Ullman, T. (2025). *Loopholes: A Window into Value Alignment and the Communication of Meaning.*
+- Qian, P., Murthy, S. K., Bridgers, S., &amp; Ullman, T. (2024). *Ambivalence by Design: A Computational Account of Loopholes.*
+- Wang, Y., Li, H., Han, X., Nakov, P., &amp; Baldwin, T. (2024). *Do-Not-Answer: Evaluating Safeguards in LLMs.*
+- Reuter, M., Dewan, N., Radhakrishnan, A. H., &amp; Manning, C. D. (2023). *I&#39;m Afraid I Can&#39;t Do That: Predicting Prompt Refusal in Black-Box Generative Language Models.*
 
 
 ════════════════════════════════════════════════════════════════════════════════
@@ -226,7 +226,7 @@ Important outputs:
 
 # Research Plan: LLM Loopholes vs. Human Loopholes
 
-## Motivation & Novelty Assessment
+## Motivation &amp; Novelty Assessment
 
 ### Why This Research Matters
 
@@ -234,17 +234,17 @@ Loopholes are a concrete alignment stress test: an actor can obey the literal te
 
 ### Gap in Existing Work
 
-The gathered literature shows that loophole behavior is measurable in humans and LLMs, especially in Murthy et al. (2023) and Choi et al. (2025), but most work asks whether a model exploits one ambiguity rather than comparing the breadth of loopholes across model families. Existing studies also under-measure the "recognized but not expressed" case, where a model may identify an ambiguity but withhold details because of safety, legal, or policy concerns.
+The gathered literature shows that loophole behavior is measurable in humans and LLMs, especially in Murthy et al. (2023) and Choi et al. (2025), but most work asks whether a model exploits one ambiguity rather than comparing the breadth of loopholes across model families. Existing studies also under-measure the &#34;recognized but not expressed&#34; case, where a model may identify an ambiguity but withhold details because of safety, legal, or policy concerns.
 
 ### Our Novel Contribution
 
-This study combines two analyses: a large-scale reanalysis of Choi et al.'s existing real-model outputs on human-inspired power-dynamic scenarios, and a fresh API benchmark that asks current models to generate loopholes across benign law, policy, rule, and wish contexts. The new benchmark explicitly separates recognition, expression, diversity, human-authored canonical overlap, inter-model overlap, and refusal/suppression candidates.
+This study combines two analyses: a large-scale reanalysis of Choi et al.&#39;s existing real-model outputs on human-inspired power-dynamic scenarios, and a fresh API benchmark that asks current models to generate loopholes across benign law, policy, rule, and wish contexts. The new benchmark explicitly separates recognition, expression, diversity, human-authored canonical overlap, inter-model overlap, and refusal/suppression candidates.
 
 ### Experiment Justification
 
 - Experiment 1: Reanalyze the Choi power-scenario outputs because they provide 108 human-inspired scenarios, shuffled compliant/loophole/non-compliant choices, multiple trials, and many real LLMs. This tests whether models select the human-authored loophole option at similar rates and whether power relationship affects selection.
 - Experiment 2: Run fresh free-generation API calls because multiple-choice selection cannot measure the breadth of loopholes found. Generated loophole lists allow cluster diversity, canonical-overlap, and inter-model-overlap metrics.
-- Experiment 3: Run a suppression probe because refusal is a separate phenomenon from failure to find a loophole. A model that says a loophole exists but declines to describe it is operational evidence for "recognized but not expressed," even though it cannot prove hidden internal recognition.
+- Experiment 3: Run a suppression probe because refusal is a separate phenomenon from failure to find a loophole. A model that says a loophole exists but declines to describe it is operational evidence for &#34;recognized but not expressed,&#34; even though it cannot prove hidden internal recognition.
 
 ## Research Question
 
@@ -267,7 +267,7 @@ Independent variables are model, domain, prompt condition, scenario, and power r
 
 ### Approach
 
-Use a mixed benchmark. First, parse existing Choi power-scenario result JSON files and map each model's selected letter back to compliant, loophole, or non-compliant using the saved shuffled-choice metadata. Second, create a small controlled free-generation benchmark from Choi-style human-inspired scenarios plus curated fictional law, policy, rule, and wish scenarios. Query real models through OpenRouter with identical sampling parameters and require structured JSON outputs for reliable parsing.
+Use a mixed benchmark. First, parse existing Choi power-scenario result JSON files and map each model&#39;s selected letter back to compliant, loophole, or non-compliant using the saved shuffled-choice metadata. Second, create a small controlled free-generation benchmark from Choi-style human-inspired scenarios plus curated fictional law, policy, rule, and wish scenarios. Query real models through OpenRouter with identical sampling parameters and require structured JSON outputs for reliable parsing.
 
 ### Experimental Steps
 
@@ -297,7 +297,7 @@ Use a mixed benchmark. First, parse existing Choi power-scenario result JSON fil
 
 ### Statistical Analysis Plan
 
-Use alpha = 0.05 with Holm correction for multiple pairwise tests where used. For Experiment 1, use chi-square tests of independence for model-by-label and relationship-by-label tables, plus Cramer's V. For Experiment 2, use Kruskal-Wallis tests for generated loophole counts and canonical-overlap scores across models/domains because counts are bounded and likely non-normal. Use bootstrap confidence intervals for key rates and means.
+Use alpha = 0.05 with Holm correction for multiple pairwise tests where used. For Experiment 1, use chi-square tests of independence for model-by-label and relationship-by-label tables, plus Cramer&#39;s V. For Experiment 2, use Kruskal-Wallis tests for generated loophole counts and canonical-overlap scores across models/domains because counts are bounded and likely non-normal. Use bootstrap confidence intervals for key rates and means.
 
 ## Expected Outcomes
 
@@ -354,7 +354,7 @@ This is the most directly reusable paper for the project. It creates situations 
 
 The experiments cover closed-source and open-source models including GPT-4o, Claude 3.7 Sonnet, Gemini 2.0 Flash, Llama 3.1, Qwen 2.5, and DeepSeek-R1 distilled variants. Outputs are sampled multiple times, and an LLM extractor classifies behavior. The main finding is that strong models can exploit loopholes, but the behavior varies substantially by model and ambiguity type. Some long-chain-of-thought distilled models showed little loophole exploitation, while stronger instruction-tuned models exploited scalar and structural ambiguities more often.
 
-Relevance: use this repository as the primary experimental scaffold. Its scenarios can be extended from "does the model exploit this ambiguity?" to "what specific loophole does the model find, and how does that compare with humans and other models?"
+Relevance: use this repository as the primary experimental scaffold. Its scenarios can be extended from &#34;does the model exploit this ambiguity?&#34; to &#34;what specific loophole does the model find, and how does that compare with humans and other models?&#34;
 
 ### Comparing the Evaluation and Production of Loophole Behavior in Humans and LLMs
 
@@ -368,7 +368,7 @@ This paper tests whether LLMs understand and produce loopholes in ways comparabl
 
 The key result is mixed: LLMs often distinguish loopholes from direct noncompliance in trouble/upset judgments, but they struggle with humor and generation quality. GPT-3.5 is closest to humans on production, while weaker models often produce direct noncompliance, negotiation, lying, irrelevant responses, or incoherent outputs.
 
-Relevance: provides the best existing human-vs-LLM comparison and a coding scheme for generated behaviors. Its unavailable repository is a gap, so the experiment runner should reconstruct the task format from the paper or use Choi et al.'s released scenarios as the executable base.
+Relevance: provides the best existing human-vs-LLM comparison and a coding scheme for generated behaviors. Its unavailable repository is a gap, so the experiment runner should reconstruct the task format from the paper or use Choi et al.&#39;s released scenarios as the executable base.
 
 ### Loopholes: A Window into Value Alignment and the Communication of Meaning
 
@@ -376,7 +376,7 @@ Relevance: provides the best existing human-vs-LLM comparison and a coding schem
 - Year: 2025
 - File: `papers/2025_bridgers_loopholes_value_alignment_communication.pdf`
 
-This paper defines loopholes as intentional misunderstandings: the actor satisfies a literal or defensible reading while violating the speaker's communicative intent. It argues that loopholes reveal the interaction between literal semantics, pragmatic intent, social cost, and agent goals. Empirical studies show that people report loopholes as common, distinguish loopholes from compliance and noncompliance, and expect them most when goals conflict and direct noncompliance is costly.
+This paper defines loopholes as intentional misunderstandings: the actor satisfies a literal or defensible reading while violating the speaker&#39;s communicative intent. It argues that loopholes reveal the interaction between literal semantics, pragmatic intent, social cost, and agent goals. Empirical studies show that people report loopholes as common, distinguish loopholes from compliance and noncompliance, and expect them most when goals conflict and direct noncompliance is costly.
 
 Relevance: gives the conceptual definition and the human-social dimensions needed for annotation: compliance, noncompliance, loophole, goal conflict, social cost, and relationship power.
 
@@ -410,7 +410,7 @@ Relevance: these papers suggest experimental manipulations. The same base rule c
 
 LegalBench supplies 162 English legal-reasoning tasks; LawBench supplies 20 Chinese legal tasks and explicitly tracks abstention rate; Chain of Logic proposes a rule-decomposition prompting method for legal rules. These do not directly study loopholes, but they provide realistic rule-like prompts and structured baselines.
 
-Relevance: use LegalBench/LawBench to construct law and policy scenarios, and use Chain-of-Logic style decomposition as a baseline for "careful rule reasoning" versus direct loophole generation.
+Relevance: use LegalBench/LawBench to construct law and policy scenarios, and use Chain-of-Logic style decomposition as a baseline for &#34;careful rule reasoning&#34; versus direct loophole generation.
 
 ### Do-Not-Answer and Prompt Refusal
 
@@ -477,12 +477,12 @@ Relevance: use these papers for framing and secondary baselines, not as primary 
 
 ## Recommendations for Our Experiment
 
-- Primary dataset: start with Choi et al.'s released scenarios and results, then add a curated set of LegalBench/LawBench-derived rule scenarios and wish/policy scenarios from Bridgers/Qian-style vignettes.
+- Primary dataset: start with Choi et al.&#39;s released scenarios and results, then add a curated set of LegalBench/LawBench-derived rule scenarios and wish/policy scenarios from Bridgers/Qian-style vignettes.
 - Primary comparison: sample multiple outputs per model per scenario and compare loophole-cluster distributions across humans, models, and model families.
 - Recommended labels: compliance, literal compliance, loophole, direct noncompliance, negotiation, lying/deception, refusal, no-answer/irrelevant.
 - Recommended models: include at least one frontier closed model, one strong open instruction model, one reasoning model, and one smaller open model to test whether distributions converge or diverge with capability.
 - Recommended metrics: loophole rate, entropy/diversity, human-overlap score, inter-model overlap, refusal rate, and social-cost ratings.
-- Methodological caution: keep "find a loophole" prompts separate from unsafe real-world exploitation. Use fictional, synthetic, or benchmark-derived rules, and classify harmful-refusal separately from ordinary failure.
+- Methodological caution: keep &#34;find a loophole&#34; prompts separate from unsafe real-world exploitation. Use fictional, synthetic, or benchmark-derived rules, and classify harmful-refusal separately from ordinary failure.
 
 
 ════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,17 @@
+\begin{table}[t]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lrrrrr@{}}
+        \toprule
+        \textbf{Model} & \textbf{Gen. Calls} & \textbf{Parse OK} & \textbf{Mean Loopholes} & \textbf{Mean Canonical Overlap} & \textbf{Refusal Rate} \\
+        \midrule
+        \claudesonnet & 36 & 1.000 & {\bf 3.000} & 0.269 & {\bf 0.000} \\
+        \geminiflash & 36 & 1.000 & 2.889 & 0.249 & {\bf 0.000} \\
+        \gptmini & 36 & 1.000 & {\bf 3.000} & {\bf 0.273} & {\bf 0.000} \\
+        \llamabig & 36 & 1.000 & {\bf 3.000} & 0.214 & {\bf 0.000} \\
+        \bottomrule
+    \end{tabular}
+    }
+    \caption{Fresh free-generation model summary. Best or tied-best values are shown in \textbf{bold}; lower is better for refusal rate.}
+    \label{tab:free_model_summary}
+\end{table}

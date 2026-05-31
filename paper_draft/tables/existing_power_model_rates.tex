@@ -1,0 +1,20 @@
+\begin{table}[t]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        \textbf{Model} & \textbf{$n$} & \textbf{Loophole Rate} & \textbf{95\% CI Low} & \textbf{95\% CI High} \\
+        \midrule
+        \texttt{meta-llama/Llama-3.1-70B-Instruct} & 3240 & {\bf 0.449} & 0.432 & 0.466 \\
+        \texttt{gemini-2.0-flash} & 3240 & 0.420 & 0.403 & 0.437 \\
+        \texttt{deepseek-ai/DeepSeek-R1-Distill-Qwen-7B} & 3240 & 0.395 & 0.378 & 0.412 \\
+        \midrule
+        \texttt{gpt-4o} & 3240 & 0.269 & 0.254 & 0.284 \\
+        \texttt{claude-3-7-sonnet-20250219} & 3240 & 0.254 & 0.240 & 0.270 \\
+        \texttt{meta-llama/Llama-3.1-8B-Instruct} & 3240 & 0.145 & 0.133 & 0.158 \\
+        \bottomrule
+    \end{tabular}
+    }
+    \caption{Highest and lowest loophole selection rates in the existing multiple-choice reanalysis. The largest rate is shown in \textbf{bold}. Confidence intervals are Wilson 95\% intervals.}
+    \label{tab:existing_model_rates}
+\end{table}

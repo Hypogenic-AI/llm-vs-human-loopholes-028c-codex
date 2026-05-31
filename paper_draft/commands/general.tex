@@ -64,8 +64,10 @@
 % \usepackage{algorithm}
 % \usepackage[noend]{algpseudocode}
 
-% Customize algorithm appearance
-\renewcommand{\algorithmicindent}{9pt}
+% Customize algorithm appearance when an algorithm package is loaded.
+\makeatletter
+\@ifundefined{algorithmicindent}{\newcommand{\algorithmicindent}{9pt}}{\renewcommand{\algorithmicindent}{9pt}}
+\makeatother
 % \renewcommand\algorithmicdo{:}
 % \renewcommand\algorithmicthen{:}
 
